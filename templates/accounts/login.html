@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>Login</h2>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    <label>Username</label>
+    {{ form.username }}
+    <label>Password</label>
+    {{ form.password }}
+    <div style="margin-top:14px;">
+      <button class="btn" type="submit">Login</button>
+      <a class="btn secondary" href="{% url 'register' %}">Create account</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

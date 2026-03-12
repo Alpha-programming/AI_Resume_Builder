@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div style="display:flex; justify-content:space-between; align-items:center;">
+  <h2>Your resumes</h2>
+  <a class="btn" href="{% url 'resume_create' %}">+ Create resume</a>
+  <a class="btn" href="{% url 'resume_upload' %}">Upload existing resume</a>
+</div>
+
+{% if resumes %}
+  {% for r in resumes %}
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <strong>{{ r.title }}</strong>
+          <div class="muted">
+            {{ r.target_role }} ·
+            {% if r.status == "generated" %}
+              <span style="color:green; font-weight:600;">Generated</span>
+            {% else %}
+              <span style="color:orange; font-weight:600;">Draft</span>
+            {% endif %}
+            · {{ r.created_at|date:"Y-m-d H:i" }}
+          </div>
+        </div>
+        <div>
+          <div>
+            <a class="btn secondary" href="{% url 'resume_detail' r.id %}">Open</a>
+
+            <!-- NEW BUILDER BUTTON -->
+            <a class="btn" href="{% url 'builder' r.id %}">
+              Builder
+            </a>
+
+            <form method="post" action="{% url 'resume_delete' r.id %}" style="display:inline;">
+              {% csrf_token %}
+              <button class="btn danger" type="submit" onclick="return confirm('Delete this resume?')">
+                Delete
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  {% endfor %}
+{% else %}
+  <div class="card">
+    <p class="muted">No resumes yet. Create your first one.</p>
+    <a class="btn" href="{% url 'resume_create' %}">Create resume</a>
+  </div>
+{% endif %}
+
+{% endblock %}

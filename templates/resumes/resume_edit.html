@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-4xl mx-auto p-6 space-y-6">
+
+  <div class="flex items-center justify-between">
+    <h1 class="text-2xl font-bold">Edit Resume</h1>
+    <a class="px-3 py-2 border rounded" href="{% url 'resume_detail' resume.id %}">Back</a>
+  </div>
+
+  {% if messages %}
+    <div class="space-y-2">
+      {% for m in messages %}
+        <div class="p-3 border rounded {% if 'success' in m.tags %}bg-green-50{% else %}bg-red-50{% endif %}">
+          {{ m }}
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <form method="post" class="space-y-6">
+    {% csrf_token %}
+
+    <div class="p-4 border rounded space-y-3">
+      <h2 class="font-semibold">Header</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div><label class="block text-sm mb-1">Name</label>{{ form.name }}</div>
+        <div><label class="block text-sm mb-1">Email</label>{{ form.email }}</div>
+        <div><label class="block text-sm mb-1">Phone</label>{{ form.phone }}</div>
+        <div><label class="block text-sm mb-1">Location</label>{{ form.location }}</div>
+        <div class="md:col-span-2"><label class="block text-sm mb-1">Links</label>{{ form.links }}</div>
+      </div>
+    </div>
+
+    <div class="p-4 border rounded space-y-3">
+      <h2 class="font-semibold">Summary</h2>
+      {{ form.summary }}
+    </div>
+
+    <div class="p-4 border rounded space-y-3">
+      <h2 class="font-semibold">Skills</h2>
+      {{ form.skills }}
+      <div class="text-sm text-gray-500">{{ form.skills.help_text }}</div>
+    </div>
+
+    <div class="p-4 border rounded space-y-3">
+      <h2 class="font-semibold">Experience (one bullet per line)</h2>
+      {{ form.experience_bullets }}
+    </div>
+
+    <div class="p-4 border rounded space-y-3">
+      <h2 class="font-semibold">Projects (one bullet per line)</h2>
+      {{ form.projects_bullets }}
+    </div>
+
+    <div class="p-4 border rounded space-y-3">
+      <h2 class="font-semibold">Education</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div><label class="block text-sm mb-1">School</label>{{ form.edu_school }}</div>
+        <div><label class="block text-sm mb-1">Degree</label>{{ form.edu_degree }}</div>
+        <div><label class="block text-sm mb-1">Year</label>{{ form.edu_year }}</div>
+      </div>
+    </div>
+
+    <button class="px-4 py-2 rounded bg-black text-white" type="submit">Save changes</button>
+  </form>
+
+</div>
+{% endblock %}

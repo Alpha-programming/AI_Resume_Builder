@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="card">
+
+<h2>Generate Cover Letter</h2>
+
+<form method="post">
+{% csrf_token %}
+
+<label>Company Name</label>
+{{ form.company_name }}
+
+<label>Job Title</label>
+{{ form.job_title }}
+
+<label>Job Description</label>
+{{ form.job_description }}
+
+<button class="btn">
+Generate Cover Letter
+</button>
+
+</form>
+
+</div>
+
+
+{% if letter %}
+
+<div class="card">
+
+<h3>Generated Cover Letter</h3>
+
+<pre style="white-space:pre-wrap">
+{{ letter.content }}
+</pre>
+
+</div>
+
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>{% if is_edit %}Edit resume{% else %}Create resume{% endif %}</h2>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+
+    <div class="row">
+      <div>
+        <label>Resume title</label>
+        {{ form.title }}
+      </div>
+      <div>
+        <label>Target role</label>
+        {{ form.target_role }}
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <label>Language</label>
+        {{ form.language }}
+      </div>
+      <div>
+        <label>Template</label>
+        {{ form.template }}
+      </div>
+    </div>
+
+    <hr style="margin:16px 0; border:none; border-top:1px solid #e5e7eb;">
+
+    <div class="row">
+      <div>
+        <label>First name</label>
+        {{ form.first_name }}
+
+        <label>Last name</label>
+        {{ form.last_name }}
+      </div>
+      <div>
+        <label>Location</label>
+        {{ form.location }}
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <label>Email</label>
+        {{ form.email }}
+      </div>
+      <div>
+        <label>Phone</label>
+        {{ form.phone }}
+      </div>
+    </div>
+
+    <label>Links (comma-separated)</label>
+    {{ form.links }}
+    <div class="muted">{{ form.links.help_text }}</div>
+
+    <label>Skills</label>
+    {{ form.skills_text }}
+    <div class="muted">{{ form.skills_text.help_text }}</div>
+
+    <label>Experience</label>
+    {{ form.experience_text }}
+
+    <label>Projects</label>
+    {{ form.projects_text }}
+
+    <label>Education</label>
+    {{ form.education_text }}
+
+    <div style="margin-top:14px;">
+      <button class="btn" type="submit">{% if is_edit %}Save changes{% else %}Save draft{% endif %}</button>
+      <a class="btn secondary" href="{% url 'dashboard' %}">Back</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

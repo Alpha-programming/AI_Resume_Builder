@@ -1,0 +1,30 @@
+<div class="max-w-3xl mx-auto p-8">
+
+<h1 class="text-3xl font-bold">
+{{ data.full_name }}
+</h1>
+
+<p>
+{{ data.email }} | {{ data.phone }}
+</p>
+
+<h2 class="mt-6 font-bold">Summary</h2>
+<p>{{ data.summary }}</p>
+
+<h2 class="mt-6 font-bold">Skills</h2>
+
+<ul>
+{% for skill in data.skills %}
+<li>{{ skill }}</li>
+{% endfor %}
+</ul>
+
+<h2 class="mt-6 font-bold">Experience</h2>
+
+<ul>
+{% for exp in data.experience %}
+<li>{{ exp }}</li>
+{% endfor %}
+</ul>
+
+</div>

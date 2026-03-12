@@ -1,0 +1,231 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="builder-container">
+
+<!-- HEADER -->
+<div class="card builder-header">
+    <div>
+        <h1>Resume Builder</h1>
+        <p class="muted">{{ resume.title }}</p>
+    </div>
+
+    <a class="btn secondary" href="{% url 'dashboard' %}">
+        Back
+    </a>
+</div>
+
+
+<!-- ACTION BAR -->
+<div class="card action-bar">
+
+    <!-- SAVE (MAIN FORM) -->
+    <button form="resume-form" type="submit" class="btn btn-green">
+        Save Resume
+    </button>
+
+    <!-- PREVIEW -->
+    <form method="post" action="{% url 'resume_generate' resume.id %}">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-blue">
+            Preview
+        </button>
+    </form>
+
+    <!-- GENERATE AI -->
+    <form method="post" action="{% url 'resume_generate_ai' resume.id %}">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-purple">
+            Generate with AI
+        </button>
+    </form>
+
+    <!-- ATS -->
+    <a class="btn btn-dark"
+       href="{% url 'ats_optimize' resume.id %}">
+       ATS Optimize
+    </a>
+
+    <!-- COVER LETTER -->
+    <a class="btn secondary"
+       href="{% url 'cover_letter_generate' resume.id %}">
+       Cover Letter
+    </a>
+
+    <a class="btn btn-orange"
+       href="{% url 'resume_score' resume.id %}">
+       Resume Score
+    </a>
+
+    <a class="btn btn-orange"
+       href="{% url 'resume_match' resume.id %}">
+       Job Match
+    </a>
+
+    <a class="btn btn-purple"
+       href="{% url 'resume_improve' resume.id %}">
+       Improve with AI
+    </a>
+
+</div>
+
+
+<!-- MAIN BUILDER -->
+<div class="builder-layout">
+
+<!-- LEFT SIDE (EDITOR) -->
+<div class="builder-editor">
+
+<form id="resume-form" method="post">
+{% csrf_token %}
+
+<!-- SETTINGS -->
+<div class="card">
+<h2>Resume Settings</h2>
+
+<label>Title</label>
+{{ meta_form.title }}
+
+<label>Target Role</label>
+{{ meta_form.target_role }}
+
+<label>Language</label>
+{{ meta_form.language }}
+
+<label>Template</label>
+<select name="template">
+
+<option value="modern"
+{% if resume.template == "modern" %}selected{% endif %}>
+Modern
+</option>
+
+<option value="minimal"
+{% if resume.template == "minimal" %}selected{% endif %}>
+Minimal
+</option>
+
+<option value="classic"
+{% if resume.template == "classic" %}selected{% endif %}>
+Classic
+</option>
+
+</select>
+
+</div>
+
+
+<!-- PERSONAL INFO -->
+<div class="card">
+
+<h2>Personal Info</h2>
+
+<div class="row">
+
+<div>
+<label>First Name</label>
+{{ section_form.first_name }}
+</div>
+
+<div>
+<label>Last Name</label>
+{{ section_form.last_name }}
+</div>
+
+<div>
+<label>Email</label>
+{{ section_form.email }}
+</div>
+
+<div>
+<label>Phone</label>
+{{ section_form.phone }}
+</div>
+
+<div>
+<label>Location</label>
+{{ section_form.location }}
+</div>
+
+<div>
+<label>LinkedIn</label>
+{{ section_form.linkedin }}
+</div>
+
+<div>
+<label>GitHub</label>
+{{ section_form.github }}
+</div>
+
+<div>
+<label>Website</label>
+{{ section_form.website }}
+</div>
+
+</div>
+
+</div>
+
+
+<!-- CONTENT -->
+<div class="card">
+
+<h2>Resume Content</h2>
+
+<label>Summary</label>
+{{ section_form.summary_raw }}
+
+<label>Skills</label>
+{{ section_form.skills_raw }}
+
+<label>Experience</label>
+{{ section_form.experience_raw }}
+
+<label>Education</label>
+{{ section_form.education_raw }}
+
+<label>Projects</label>
+{{ section_form.projects_raw }}
+
+</div>
+
+</form>
+
+</div>
+
+
+
+<!-- RIGHT SIDE (PREVIEW) -->
+<div class="builder-preview card">
+
+<h2>Resume Preview</h2>
+
+<div id="resume-preview">
+
+<h3 id="preview-name">
+{{ section.first_name }} {{ section.last_name }}
+</h3>
+
+<p id="preview-email">
+{{ section.email }}
+</p>
+
+<h4>Summary</h4>
+<p id="preview-summary">
+{{ section.summary_raw }}
+</p>
+
+<h4>Experience</h4>
+<p id="preview-experience">
+{{ section.experience_raw }}
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="card score-card">
+
+<h1>Resume Score</h1>
+
+<h2 class="score {{ color }}">
+    {{ result.score }} / 100
+</h2>
+
+<p class="score-label {{ color }}">
+    {{ label }}
+</p>
+
+<h3>Missing Keywords</h3>
+
+<ul>
+{% for word in result.missing %}
+<li>{{ word }}</li>
+{% endfor %}
+</ul>
+
+<a href="{% url 'builder' resume.id %}" class="btn secondary">
+Back to Builder
+</a>
+
+</div>
+
+{% endblock %}

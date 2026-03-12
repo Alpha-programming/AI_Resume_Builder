@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="card">
+
+<h1>AI Resume Improvement</h1>
+
+<a href="{% url 'builder' resume.id %}" class="btn secondary">
+Back to Builder
+</a>
+
+</div>
+
+
+{% if improved %}
+
+<div class="card">
+
+<h2>Improved Summary</h2>
+
+<pre>{{ improved.summary }}</pre>
+
+</div>
+
+
+<div class="card">
+
+<h2>Improved Experience</h2>
+
+<pre>{{ improved.experience }}</pre>
+
+</div>
+
+
+<div class="card">
+
+<h2>Improved Skills</h2>
+
+<pre>{{ improved.skills }}</pre>
+
+</div>
+
+{% endif %}
+
+{% endblock %}

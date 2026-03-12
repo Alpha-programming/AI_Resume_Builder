@@ -1,0 +1,68 @@
+<div class="p-8 bg-white text-black">
+  <div class="mb-6">
+    <h1 class="text-2xl font-semibold">{{ data.header.name }}</h1>
+    <div class="text-sm">
+      {{ data.header.email }} | {{ data.header.phone }} | {{ data.header.location }}
+    </div>
+    {% if data.header.links %}
+      <div class="text-sm mt-1">
+        {% for link in data.header.links %}
+          {{ link }}{% if not forloop.last %} | {% endif %}
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+
+  {% if data.summary %}
+    <div class="mb-5">
+      <h2 class="text-sm font-semibold uppercase tracking-wide">Summary</h2>
+      <p class="mt-1">{{ data.summary }}</p>
+    </div>
+  {% endif %}
+
+  {% if data.skills %}
+    <div class="mb-5">
+      <h2 class="text-sm font-semibold uppercase tracking-wide">Skills</h2>
+      <p class="mt-1">
+        {% for s in data.skills %}
+          {{ s }}{% if not forloop.last %}, {% endif %}
+        {% endfor %}
+      </p>
+    </div>
+  {% endif %}
+
+  {% if data.experience %}
+    <div class="mb-5">
+      <h2 class="text-sm font-semibold uppercase tracking-wide">Experience</h2>
+      {% for block in data.experience %}
+        <div class="mt-2 font-medium">{{ block.title }}</div>
+        <ul class="list-disc ml-6">
+          {% for b in block.bullets %}<li>{{ b }}</li>{% endfor %}
+        </ul>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  {% if data.projects %}
+    <div class="mb-5">
+      <h2 class="text-sm font-semibold uppercase tracking-wide">Projects</h2>
+      {% for p in data.projects %}
+        <div class="mt-2 font-medium">{{ p.name }}</div>
+        <ul class="list-disc ml-6">
+          {% for b in p.bullets %}<li>{{ b }}</li>{% endfor %}
+        </ul>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  {% if data.education %}
+    <div class="mb-5">
+      <h2 class="text-sm font-semibold uppercase tracking-wide">Education</h2>
+      <ul class="list-disc ml-6">
+        {% for e in data.education %}
+          <li>{{ e.school }}{% if e.degree %} — {{ e.degree }}{% endif %}{% if e.year %} ({{ e.year }}){% endif %}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% endif %}
+</div>

@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-2xl mx-auto p-6 text-left">
+  <h1 class="text-2xl font-bold mb-6 text-left">Upload Existing Resume</h1>
+
+  {% if messages %}
+    {% for m in messages %}
+      <div class="p-3 border rounded mb-4 bg-gray-50 text-left">
+        {{ m }}
+      </div>
+    {% endfor %}
+  {% endif %}
+
+  <form method="post" enctype="multipart/form-data" class="space-y-5 text-left">
+    {% csrf_token %}
+
+    <div class="text-left">
+      <label class="block text-sm font-medium mb-1">Title</label>
+      {{ form.title }}
+      {% if form.title.errors %}
+        <div class="text-red-600 text-sm mt-1">{{ form.title.errors }}</div>
+      {% endif %}
+    </div>
+
+    <div class="text-left">
+      <label class="block text-sm font-medium mb-1">File</label>
+      {{ form.uploaded_file }}
+      {% if form.uploaded_file.errors %}
+        <div class="text-red-600 text-sm mt-1">{{ form.uploaded_file.errors }}</div>
+      {% endif %}
+    </div>
+
+    <div class="text-left">
+      <label class="block text-sm font-medium mb-1">Template</label>
+      {{ form.template }}
+      {% if form.template.errors %}
+        <div class="text-red-600 text-sm mt-1">{{ form.template.errors }}</div>
+      {% endif %}
+    </div>
+
+    <div class="text-left">
+      <label class="block text-sm font-medium mb-1">Language</label>
+      {{ form.language }}
+      {% if form.language.errors %}
+        <div class="text-red-600 text-sm mt-1">{{ form.language.errors }}</div>
+      {% endif %}
+    </div>
+
+    <div class="flex items-center gap-2 text-left">
+      <input type="checkbox" name="use_ai_cleanup" class="h-4 w-4">
+      <span class="text-sm">Improve uploaded resume with AI</span>
+    </div>
+
+    <div class="text-left">
+      <button type="submit" class="px-5 py-2 rounded bg-black text-white">
+        Upload Resume
+      </button>
+    </div>
+  </form>
+</div>
+{% endblock %}
